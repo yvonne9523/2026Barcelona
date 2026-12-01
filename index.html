@@ -291,7 +291,7 @@
       <thead><tr><th>項目</th><th>原版</th><th>優化版</th><th>原因</th></tr></thead>
       <tbody>
           <tr><td>行程順序</td><td>上一版 Copilot 行程</td><td>依你提供的 DAY2–DAY9 文字清單重排</td><td>以你的清單為準；清單沒有的 Barça Store、MNAC 博物館、Moco、Puertecillo、Hofmann、La Rita、Granja Viader 已移除</td></tr>
-          <tr><td>12/20 足球賽</td><td>寫 15:30 開賽</td><td>改為「開賽前 2 小時出發」，開賽時間標示待確認</td><td>FC Barcelona 官網目前顯示 12/20（日）、開賽時間 TBA</td></tr>
+          <tr><td>足球賽</td><td>12/20，開賽時間待定</td><td>12/19（六）21:00，地點同為諾坎普球場；原 12/19 的聖誕市集與 El Glop 晚餐移到 12/20 下午</td><td>依 FC Barcelona 官網賽程（Matchday 17，21:00）與你的調整</td></tr>
           <tr><td>米拉之家</td><td>12/25 入內參觀（€28–38）</td><td>維持 12/25，改為只在外面看、不購票，已從預算與預約清單移除</td><td>你們不打算進場；官方資料顯示它 12/25 休館，但外觀可免費參觀</td></tr>
           <tr><td>12/21 出城</td><td>12/23 二選一</td><td>移到 12/21，仍二選一（蒙特塞拉特／錫切斯），附決策規則</td><td>你的清單 DAY4 為「出城」</td></tr>
           <tr><td>12/23 舊城區</td><td>音樂宮、畢卡索在 12/26</td><td>12/23 串成步行路線：凱旋門 → 音樂宮 → 哥德區 → 波恩區 → 7 Portes → L’Estel Ferit</td><td>你的清單 DAY6；L’Estel Ferit 是海灘雕塑，夜間請注意扒手</td></tr>
@@ -335,9 +335,9 @@ const days = [
     {time:'16:00', type:'spot', name:'桃園機場【第二航廈 T2】報到與托運', note:'請於起飛前約 2.5 小時抵達阿提哈德航空櫃檯；行動電源與液體請放隨身行李。', cost:'€0', maps:M('Taoyuan International Airport Terminal 2')},
     {time:'18:40', type:'flight', name:'TPE T2 起飛 → 阿布達比 AUH（阿提哈德航空）', note:'預計 12/19 00:30 抵達阿布達比。', cost:'已付機票'}
    ]},
- { day:2, date:'12/19', wd:'六', title:'抵達日｜BCN T1 ＋ 聖安東尼市場 ＋ 採買 ＋ 聖誕市集', tags:['美食'], pace:'light',
-   hl:'入境 → 放行李 → Pinotxo → Lidl／Mercadona → 聖誕市集 → El Glop Gaudí',
-   alerts:['🛂 首次入境申根會做 EES 臉部＋指紋登記，排隊時間不一定，所以 Taxi 時間從 07:45 延後到 08:15；若很快出關可提早走。'],
+ { day:2, date:'12/19', wd:'六', title:'抵達日｜BCN T1 ＋ 聖安東尼市場 ＋ 採買 ＋ 諾坎普足球夜', tags:['美食'], pace:'mid',
+   hl:'入境 → 放行李 → Pinotxo → Lidl／Mercadona → 補眠 → 21:00 諾坎普球賽',
+   alerts:['🛂 首次入境申根會做 EES 臉部＋指紋登記，排隊時間不一定，所以 Taxi 時間從 07:45 延後到 08:15；若很快出關可提早走。','⚽ 足球賽已確認為 12/19（六）21:00 開賽，地點同為諾坎普球場。開賽前 2 小時（19:00）從公寓出發；球票請走官方或授權管道。球賽結束已是深夜，回程請事先確認地鐵末班車時間。'],
    events:[
     {time:'06:55', type:'flight', name:'抵達巴塞隆納 BCN T1（AUH 02:35 起飛）', note:'完成入境與提領行李。', cost:'—'},
     {time:'08:15', type:'transit', mode:'taxi', route:'BCN T1 → Taxi 直達 Suite Home Sagrada Familia', duration:'約 25–30 分', cost:'€9–10／人（4 人分攤）'},
@@ -347,24 +347,25 @@ const days = [
     {time:'12:00', type:'free', name:'Lidl 採買（Carrer del Comte d’Urgell 1）', badge:['info','🛒 採買'], note:'就在市場旁約 110 公尺。官網與地圖資料顯示週一至週六營業，今天週六有開。', cost:'依採買', maps:M('Lidl Carrer del Comte d’Urgell 1 Barcelona')},
     {time:'12:30', type:'transit', mode:'metro', route:'Sant Antoni → L2 → Sagrada Família', duration:'約 15 分', cost:'T-casual 1 趟'},
     {time:'13:15', type:'free', name:'Mercadona 採買（Plaça Sagrada Família）', badge:['info','🛒 採買'], note:'離公寓很近，順路補買水果、水與零食。Mercadona 一般週一至週六 09:00–21:30，以現場為準。', cost:'約 €15', maps:M('Mercadona Plaça Sagrada Família 12 Barcelona')},
-    {time:'14:00', type:'free', name:'回 Suite Home Sagrada Familia：放食材 ＋ Check-in ＋ 補眠', note:'入住時間以房東通知為準。先睡 1–2 小時就好，晚上才睡得著。', cost:'—'},
-    {time:'17:30', type:'free', name:'聖家堂聖誕市集 Fira de Nadal de la Sagrada Família', badge:['info','🚶 輕鬆'], note:'官方日期 11/21–12/23，每天 10:00–21:00，在聖家堂前的廣場，12/19 還有營業。', cost:'免費', maps:M('Plaça de la Sagrada Família Barcelona')},
-    {time:'19:00', type:'food', name:'晚餐：El Glop Gaudí', badge:['book','可線上訂位'], note:'Carrer de València 443，離聖家堂只有幾步；官網列週六 12:00–23:30。早點吃、21:00 前睡覺調時差。', cost:'€20–35／人', maps:M('El Glop Gaudí Barcelona')}
+    {time:'14:00', type:'free', name:'回 Suite Home Sagrada Familia：放食材 ＋ Check-in ＋ 補眠', note:'入住時間以房東通知為準。晚上還有 21:00 的球賽，先好好補眠；19:00 前起床、換球衣、補水。', cost:'—'},
+    {time:'19:00', type:'transit', mode:'metro', route:'Sagrada Família → L5 藍線 → Collblanc 或 Badal → 步行至球場', duration:'地鐵約 28 分＋步行 10–15 分', cost:'T-casual 1 趟'},
+    {time:'21:00', type:'spot', name:'諾坎普球場 Spotify Camp Nou｜西甲：巴塞隆納 vs 皇家社會', badge:['check','待購票・21:00 開賽'], note:'FC Barcelona 官網賽程：12/19（六）21:00，西甲第 17 輪。現場人潮擁擠，手機與錢包請貼身。', cost:'球票另計（不含在預算）', maps:M('Spotify Camp Nou')},
+    {time:'賽後', type:'transit', mode:'metro', route:'Collblanc → L5 → Sagrada Família', duration:'約 25 分（賽後人多，可晚 20–30 分再走）', cost:'T-casual 1 趟'}
    ]},
- { day:3, date:'12/20', wd:'日', title:'聖保羅醫院 ＋ 諾坎普足球日', tags:['美食'], pace:'mid',
-   hl:'Xurreria de Maria → 聖保羅醫院 → O Retorno → 諾坎普球賽',
-   alerts:['⚽ 官網顯示 12/20（日）西甲第 17 輪對皇家社會，開賽時間尚未公布（TBA）；各轉售站標示的時間不一致。出發時間＝開賽前 2 小時，球票請走官方或授權管道。','🍽️ O Retorno 午餐時間先抓 13:30，等開賽時間公布後再前後調整；資料顯示每天 11:30–23:30 營業，旅客評論提到常客滿，建議先訂位。'],
+ { day:3, date:'12/20', wd:'日', title:'聖保羅醫院 ＋ O Retorno ＋ 聖誕市集 ＋ El Glop Gaudí', tags:['美食'], pace:'mid',
+   hl:'Xurreria de Maria → 聖保羅醫院 → O Retorno → 聖誕市集 → El Glop Gaudí',
+   alerts:['🍽️ O Retorno 午餐固定 13:30；資料顯示每天 11:30–23:30 營業，旅客評論提到常客滿，建議先訂位。','🎄 聖家堂聖誕市集官方日期 11/21–12/23，每天 10:00–21:00，12/20 仍有營業，下午可以慢慢逛。'],
    events:[
     {time:'08:30', type:'food', name:'早餐：La Xurreria de Maria 吉拿棒', badge:['info','🥘 美食'], note:'Carrer de Provença 449，在聖家堂旁。我查到的兩個來源都列週日 08:00–20:00，但有一個來源的平日時間不同，出發前可再用地圖確認。', cost:'約 €5–8／人', maps:M('La Xurreria de Maria Carrer de Provença 449 Barcelona')},
     {time:'09:15', type:'transit', mode:'walk', route:'La Xurreria de Maria → 沿高第大道步行 → 聖保羅醫院', duration:'步行約 10–15 分', cost:'€0'},
     {time:'09:30', type:'spot', name:'聖保羅醫院 Recinte Modernista de Sant Pau', badge:['book','建議預約'], note:'世界文化遺產。週日 09:30 開放，約逛 1.5–2 小時。', cost:'門票 €18／人', maps:M('Recinte Modernista de Sant Pau')},
     {time:'11:30', type:'transit', mode:'walk', route:'聖保羅醫院 → 沿高第大道步行 → Suite Home Sagrada Familia', duration:'步行約 10 分', cost:'€0'},
-    {time:'12:00', type:'free', name:'回 Suite Home Sagrada Familia 休息、換球衣、補水', note:'球場周邊餐飲排隊久，建議先在 O Retorno 吃飽再去。', cost:'—'},
+    {time:'12:00', type:'free', name:'回 Suite Home Sagrada Familia 休息、補水', note:'稍作休息，13:00 再出發去午餐。', cost:'—'},
     {time:'13:00', type:'transit', mode:'metro', route:'Sagrada Família → L5 藍線 → Hospital Clínic（步行約 5–8 分到餐廳）', duration:'地鐵約 10 分＋步行約 5–8 分', cost:'T-casual 1 趟'},
-    {time:'13:30', type:'food', name:'午餐：O Retorno（加利西亞料理）', badge:['book','建議訂位'], note:'Carrer del Comte d’Urgell 168。旅客評論常提到章魚與海鮮。若開賽時間較晚或較早，再調整用餐時間。', cost:'€25–40／人', maps:M('O’Retorno Carrer del Comte d’Urgell 168 Barcelona')},
-    {time:'賽前 2 小時', type:'transit', mode:'metro', route:'Hospital Clínic → L5 → Collblanc 或 Badal → 步行至球場', duration:'地鐵約 10 分＋步行 10–15 分', cost:'T-casual 1 趟'},
-    {time:'開賽時間待定', type:'spot', name:'諾坎普球場 Spotify Camp Nou｜西甲：巴塞隆納 vs 皇家社會', badge:['check','待購票・時間 TBA'], note:'現場人潮擁擠，手機與錢包請貼身。', cost:'球票另計（不含在預算）', maps:M('Spotify Camp Nou')},
-    {time:'賽後', type:'transit', mode:'metro', route:'Collblanc → L5 → Sagrada Família', duration:'約 25 分（賽後人多，可晚 20–30 分再走）', cost:'T-casual 1 趟'}
+    {time:'13:30', type:'food', name:'午餐：O Retorno（加利西亞料理）', badge:['book','建議訂位'], note:'Carrer del Comte d’Urgell 168。旅客評論常提到章魚與海鮮。', cost:'€25–40／人', maps:M('O’Retorno Carrer del Comte d’Urgell 168 Barcelona')},
+    {time:'15:15', type:'transit', mode:'metro', route:'Hospital Clínic → L5 → Sagrada Família', duration:'約 10 分', cost:'T-casual 1 趟'},
+    {time:'17:30', type:'free', name:'聖家堂聖誕市集 Fira de Nadal de la Sagrada Família', badge:['info','🚶 輕鬆'], note:'官方日期 11/21–12/23，每天 10:00–21:00，在聖家堂前的廣場，12/20 仍有營業。', cost:'免費', maps:M('Plaça de la Sagrada Família Barcelona')},
+    {time:'19:00', type:'food', name:'晚餐：El Glop Gaudí', badge:['book','可線上訂位'], note:'Carrer de València 443，離聖家堂只有幾步；官網列週六與週日 12:00–23:30，12/20 為週日。', cost:'€20–35／人', maps:M('El Glop Gaudí Barcelona')}
    ]},
  { day:4, date:'12/21', wd:'一', title:'出城一日遊（二選一：蒙特塞拉特 或 錫切斯）', tags:['彈性'], pace:'busy',
    hl:'A 蒙特塞拉特（推薦）／B 錫切斯',
@@ -551,7 +552,7 @@ function renderDays(){
 
 const bookingDefs = [
  {g:'🎟️ 票券與預約', items:[
-  {id:'b1', t:'諾坎普球賽門票（12/20）', n:'最優先。開賽時間官網尚未公布（TBA）；轉售平台顯示接近完售，請走官方或授權管道，避免私人轉讓詐騙。', done:false, hot:true},
+  {id:'b1', t:'諾坎普球賽門票（12/19 21:00）', n:'最優先。FC Barcelona 官網賽程確認為 12/19（六）21:00；請走官方或授權管道購票，避免私人轉讓詐騙。', done:false, hot:true},
   {id:'b2', t:'聖家堂 12/22 09:00（含語音導覽）', n:'已預約。請把 QR code 截圖存手機。', done:true},
   {id:'b3', t:'桂爾公園 12/25 10:30', n:'已預約。請用官網確認當日開放與入場時段。', done:true},
   {id:'b4', t:'巴特略之家 12/25 15:45', n:'已預約。請用官網確認當日開放時間。', done:true},
@@ -565,9 +566,9 @@ const bookingDefs = [
   {id:'r1', t:'12/25 聖誕節午餐（格拉西亞區）', n:'已預約。請保留確認信，聖誕節營業的餐廳有限。', done:true},
   {id:'r2', t:'12/23 晚餐：7 Portes', n:'務必訂位；問清楚是否可單點（7 Portes 官網有聖誕菜單）。', done:false, hot:true},
   {id:'r7', t:'12/24 午餐：La Fonda', n:'平安夜營業時間未查到，請先確認並訂位。', done:false, hot:true},
-  {id:'r5', t:'12/20 午餐：O Retorno', n:'資料顯示接受訂位，評論提到常客滿；開賽時間公布後再定時段。', done:false},
+  {id:'r5', t:'12/20 午餐：O Retorno（13:30）', n:'資料顯示接受訂位，評論提到常客滿，建議先訂位。', done:false},
   {id:'r3', t:'12/23 午餐：Tapeo（約 15:00）', n:'資料顯示接受訂位；營業時間各來源不一致，請確認。', done:false},
-  {id:'r6', t:'12/19 晚餐：El Glop Gaudí', n:'官網可線上訂位（週六 12:00–23:30）。', done:false},
+  {id:'r6', t:'12/20 晚餐：El Glop Gaudí', n:'官網可線上訂位；週六與週日 12:00–23:30。', done:false},
   {id:'r4', t:'12/22 午餐：Cervecería Catalana', n:'資料顯示接受訂位，12:30 前到最保險。', done:true}
  ]},
  {g:'🚇 交通', items:[
@@ -601,7 +602,7 @@ const budget = [
    ['聖保羅醫院',18,18],['維森斯之家',19,19],['聖家堂（含語音導覽、不登塔）',26,26],['桂爾宮',12,12],
    ['桂爾公園',10,10],['巴特略之家',35,45],['米拉之家：只看外觀，不計門票',0,0],['加泰隆尼亞音樂宮（官網自助 €20／導覽 €24）',20,24],['畢卡索美術館（線上價）',14,14]]},
  {icon:'🥘', name:'每日餐飲', color:'var(--olive)', items:[
-   ['Pinotxo 早午餐（12/19）',10,20],['El Glop Gaudí 晚餐（12/19）',20,35],['Xurreria de Maria 早餐（12/20）',5,8],['O Retorno 午餐（12/20）',25,40],
+   ['Pinotxo 早午餐（12/19）',10,20],['El Glop Gaudí 晚餐（12/20）',20,35],['Xurreria de Maria 早餐（12/20）',5,8],['O Retorno 午餐（12/20）',25,40],
    ['Cervecería Catalana 午餐（12/22）',25,30],['Gelateria Da Gallo（12/22）',4,6],['Vinitus／El Nacional 晚餐（12/22）',20,45],
    ['Xurreria Laietana（12/23）',5,5],['JonCake（12/23）',6,10],['Tapeo 午餐（12/23）',20,30],['7 Portes 晚餐（12/23）',25,50],
    ['波蓋利亞市場點心（12/24）',12,18],['La Fonda 午餐（12/24）',20,30],['平安夜公寓大餐食材',15,20],['聖誕節午餐（12/25）',25,35],
